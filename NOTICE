@@ -1,0 +1,10 @@
+Carboni Green metering connector
+Copyright 2026 Carboni
+
+This product includes software developed at Carboni (https://github.com/CarboniBank).
+
+Third-party software and data this product depends on or carries, each under its own licence:
+
+  github.com/CarboniBank/green-verifier — Copyright 2026 Carboni — Apache License 2.0
+  golang.org/x/text — Copyright 2009 The Go Authors — BSD 3-Clause License
+  quality/zoneinfo/Africa_Cairo — compiled from the IANA Time Zone Database, which is in the public domain

@@ -1,0 +1,4 @@
+github.com/CarboniBank/green-verifier v0.1.0 h1:al1JiX+zFbLfeAa+U5n+RtIqTff7exM7O3B62HDlObU=
+github.com/CarboniBank/green-verifier v0.1.0/go.mod h1:Q75IeW9QXln2c1DWcO7Y9APm/95qUqeZasOGmbl3HkQ=
+golang.org/x/text v0.44.0 h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
+golang.org/x/text v0.44.0/go.mod h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=

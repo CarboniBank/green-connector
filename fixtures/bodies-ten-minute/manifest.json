@@ -1,0 +1,17 @@
+{
+  "network": "testnet",
+  "operator_id": "OP-EG-0001",
+  "operator_public_key": "712651f450ba05b63898b99ef5f7ba45632e8e2527f7f715cd671ec4024cc51e",
+  "bodies": [
+    {
+      "file": "export-day-144-flagged.json",
+      "readings_hash": "sha256:0833dc45161e3d1c53fbc84aa30e4935f8f0bcadf0469a1d1a799b0a7bd29d6a",
+      "head_digest": "d036348bab8c140f1c3c7b84d62beb8cfab07b1cd0561133fc188030070a46cb"
+    },
+    {
+      "file": "import-1000-hour-of-six.json",
+      "readings_hash": "sha256:317e5a900e1cf03e0a696ee04b8968a68e15dbedae3a9af142aca27050f9d0d3",
+      "head_digest": "c7f9d30b802cace3829348194d9310034b0367540e8c71b8ee8a90d902f17be7"
+    }
+  ]
+}

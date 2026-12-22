@@ -1,0 +1,22 @@
+{
+  "_": "A2 §3.1's worked readings vector. `batch` is the readings document's ten members as a body carries them; `canonical` is the canonical readings document, byte for byte; `bytes` is its length and `readings_hash` the SHA-256 over it. The batch secret is a test value.",
+  "batch": {
+    "operator_id": "OP-EG-0007",
+    "device_id": "EG-0001-F01-M01",
+    "direction": "EXPORT",
+    "interval_minutes": 60,
+    "period_start": "2026-07-01T00:00:00Z",
+    "period_end": "2026-07-01T03:00:00Z",
+    "register_start_wh": 10000000,
+    "register_end_wh": 10005400,
+    "batch_secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "readings": [
+      { "t": "2026-07-01T00:00:00Z", "wh": 1800, "flags": [] },
+      { "t": "2026-07-01T01:00:00Z", "wh": 1900, "flags": [] },
+      { "t": "2026-07-01T02:00:00Z", "wh": 1700, "flags": ["ESTIMATED"] }
+    ]
+  },
+  "canonical": "{\"batch_secret\":\"000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f\",\"device_id\":\"EG-0001-F01-M01\",\"direction\":\"EXPORT\",\"interval_minutes\":60,\"operator_id\":\"OP-EG-0007\",\"period_end\":\"2026-07-01T03:00:00Z\",\"period_start\":\"2026-07-01T00:00:00Z\",\"readings\":[{\"flags\":[],\"t\":\"2026-07-01T00:00:00Z\",\"wh\":1800},{\"flags\":[],\"t\":\"2026-07-01T01:00:00Z\",\"wh\":1900},{\"flags\":[\"ESTIMATED\"],\"t\":\"2026-07-01T02:00:00Z\",\"wh\":1700}],\"register_end_wh\":10005400,\"register_start_wh\":10000000}",
+  "bytes": 487,
+  "readings_hash": "sha256:0bb8d65a86f156a93f6d28acf630a6fbbedd51431808684130b9b81be97060d4"
+}

@@ -1,0 +1,27 @@
+{
+  "network": "testnet",
+  "operator_id": "OP-EG-0001",
+  "operator_public_key": "712651f450ba05b63898b99ef5f7ba45632e8e2527f7f715cd671ec4024cc51e",
+  "bodies": [
+    {
+      "file": "import-0800-hourly.json",
+      "readings_hash": "sha256:d339032b4a20f837e22e06dc9614aa6ca53400d51e90aa3d09bbf4b25822c60c",
+      "head_digest": "6b3d011666799071c113088454c880afc429f73392cfbea09bd605abb72f975a"
+    },
+    {
+      "file": "import-0900-hourly.json",
+      "readings_hash": "sha256:0f8c2c4b52bb47aa5d14e1d12276d191cdfb5417c8d9817a8c6b12ac2f1e69c8",
+      "head_digest": "a799371a2e002dbeffdfd87be3d8436e1aa33f8359cd7f20ec38dba7e1c687b8"
+    },
+    {
+      "file": "export-1000-quarter-hourly-flagged.json",
+      "readings_hash": "sha256:b3cabfa5f9048559299ba1b5052db67013c32da1e0baf58677210245a3122490",
+      "head_digest": "48f4cdbbbdbbd54d07432d2e4cd8157a213d1961103b1a837eedbd026a78d95f"
+    },
+    {
+      "file": "import-1000-hourly-zero.json",
+      "readings_hash": "sha256:8f8cc55c0fcd54a8f3cc3c54acc58375002a0e190c7282fa51d44ec70c1bdc59",
+      "head_digest": "7713b03761920627f1eaa3ce4c80c338392d414a83fb9a74a6fa6ec992fc54ac"
+    }
+  ]
+}

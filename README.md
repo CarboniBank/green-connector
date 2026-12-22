@@ -44,13 +44,32 @@ ends, and is signed by the operator's Ed25519 key.
 | The interchange CSV, keyed by serial | `meter_serial,direction,interval_start,interval_minutes,wh,register_end_wh,flags` | `fileSerialHeader` |
 | A saved device map, in CSV | `device_id,physical_serial,direction,accepts_from` | `deviceMapFileHeader` |
 
-The batch body, the readings document and the door's answers are the ones described below and pinned by `fixtures/`.
+The batch body, the readings document and the door's answers are the ones described below and pinned by `fixtures/`. The interchange CSV's columns and rules are in
+[docs/interchange-csv.md](docs/interchange-csv.md), with working files in [`examples/`](examples/).
 `cmd/gateway/readme_formats_test.go` holds this table to the source.
 
 ### Tested against
 
 This version was tested against Carboni Green's `main` branch at commit `715a8ce6`, with the open verifier at the
 version `go.mod` names. Carboni Green has made no release yet, so no release number is given here.
+
+## Working with Carboni
+
+The steps a meter company takes to go live, in order:
+
+1. **Get your operator code.** Carboni gives it at your admission, for example `OP-EG-0000`. It is `-operator`.
+2. **Set up the signing key.** Run `gateway keygen -out FILE` and send Carboni the public key it prints. Skip this if
+   Carboni holds your key.
+3. **Get your client certificate.** Run `gateway csr -operator CODE -key-out FILE -csr-out FILE` and send Carboni the
+   request. Carboni returns `client.crt` and `ca.crt`. The private key stays on your host.
+4. **Note Carboni's addresses.** Carboni gives the ingest address (`-url`, `-device-map-url`) and the API address
+   (`-schemes-url`), and the network name (`-network`).
+5. **Write your export** as the [interchange CSV](docs/interchange-csv.md). Start from [`examples/`](examples/).
+6. **Run once with `-dry-run`.** It reads everything and prints what it would send, but signs and sends nothing.
+7. **Start the timer.** Run the gateway on a schedule, for example hourly. Each run sends what is due and exits.
+
+The client certificate is the gateway's identity for *mutual TLS* (mTLS): both sides prove who they are with a
+certificate before any data moves. A CSR (certificate signing request) is the file you send to get that certificate.
 
 ## Running the gateway
 
@@ -126,6 +145,11 @@ The rules are A4 §5.5's, and the gateway follows them as written.
   against a mainnet registry.
 
 This CSV is Carboni's interchange format. It is not a format any head-end system exports as it comes.
+
+**Writing the CSV:** [docs/interchange-csv.md](docs/interchange-csv.md) is the field dictionary for a meter company's
+engineer: every column, the file rules, the device map and the common mistakes. [`examples/`](examples/) holds an hourly
+and a ten-minute export, a device-code-keyed one and a matching device map. A test reads each through the gateway's
+own readers.
 
 ### The device map
 

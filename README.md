@@ -148,7 +148,7 @@ This CSV is Carboni's interchange format. It is not a format any head-end system
 
 **Writing the CSV:** [docs/interchange-csv.md](docs/interchange-csv.md) is the field dictionary for a meter company's
 engineer: every column, the file rules, the device map and the common mistakes. [`examples/`](examples/) holds an hourly
-and a ten-minute export, a device-code-keyed one and a matching device map. A test reads each through the gateway's
+and a ten-minute export, a device-code-keyed one, and a saved device map for dry runs (in normal running the gateway fetches the map from Carboni). A test reads each through the gateway's
 own readers.
 
 ### The device map

@@ -122,9 +122,14 @@ A two-way meter has two channels. Write each as its own rows: one set `EXPORT`, 
 
 ## The device map
 
-The device map links each serial to the device code Carboni registered for it. Under the serial header the gateway
-reads the map from Carboni at the start of every run. For a test run it can read a saved copy instead
-(`-device-map FILE`), such as [`examples/device-map.csv`](../examples/device-map.csv):
+The device map links each serial to the device code Carboni registered for it.
+
+- **You never write it.** Carboni builds it as your meters are registered.
+- **The gateway fetches it** from Carboni at the start of every run (`-device-map-url`), over the same secure
+  connection it sends readings on.
+- **A saved copy is optional**, for two cases only: a dry run without that connection, or a host that cannot reach
+  Carboni's ingest address. Pass it with `-device-map FILE`, as Carboni's own answer or in this CSV form, such as
+  [`examples/device-map.csv`](../examples/device-map.csv):
 
 ```csv
 device_id,physical_serial,direction,accepts_from
@@ -176,7 +181,7 @@ Exit status `2` means a person should look. The log line names the meter, the ho
 | [`hourly-by-serial.csv`](../examples/hourly-by-serial.csv) | Two meters, one `EXPORT` and one `IMPORT`, four hours each, one flagged interval |
 | [`ten-minute-by-serial.csv`](../examples/ten-minute-by-serial.csv) | The same two meters over one hour of ten-minute intervals: six rows each |
 | [`hourly-by-device-code.csv`](../examples/hourly-by-device-code.csv) | The device-code header, for a source that already holds Carboni's codes |
-| [`device-map.csv`](../examples/device-map.csv) | A saved device map for the two serials above |
+| [`device-map.csv`](../examples/device-map.csv) | Optional: a saved copy of Carboni's device map for the two serials above, for a dry run. In normal running the gateway fetches the map from Carboni |
 
 Each file is a separate example. Do not point the gateway at the whole `examples/` directory: it mixes both headers.
 All serials and codes are made up. `cmd/gateway/examples_test.go` reads every example through the gateway's own
